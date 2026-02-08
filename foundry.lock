@@ -1,0 +1,38 @@
+{
+  "lib/ccip-contracts": {
+    "tag": {
+      "name": "1.4.0",
+      "rev": "65a25dd8159821e394e0cfa56edd8dbae9135304"
+    }
+  },
+  "lib/chainlink": {
+    "tag": {
+      "name": "v2.32.0",
+      "rev": "7e833a4d423ae32a0e51b15b5dfc288c18cbdae8"
+    }
+  },
+  "lib/chainlink-brownie-contracts": {
+    "tag": {
+      "name": "1.3.0",
+      "rev": "5cb41fbc9b525338b6098da5ea7dd0b7e92f89e4"
+    }
+  },
+  "lib/chainlink-ccip": {
+    "rev": "0e3e0fc5c0f70f0d50dca66b139142ddf3009294"
+  },
+  "lib/chainlink-evm": {
+    "rev": "86aa5a1d34b20eda8d18fe6eb0e4882948e545ba"
+  },
+  "lib/chainlink-local": {
+    "rev": "585ae93ebb0e92d35c732711ed16bb4729cb04dc"
+  },
+  "lib/forge-std": {
+    "tag": {
+      "name": "v1.14.0",
+      "rev": "1801b0541f4fda118a10798fd3486bb7051c5dd6"
+    }
+  },
+  "lib/openzeppelin-contracts": {
+    "rev": "dbb6104ce834628e473d2173bbc9d47f81a9eec3"
+  }
+}
