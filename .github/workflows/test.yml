@@ -9,8 +9,6 @@ on:
 
 env:
   FOUNDRY_PROFILE: ci
-  SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
-  ARB_SEPOLIA_RPC_URL: ${{ secrets.ARB_SEPOLIA_RPC_URL }}
 
 jobs:
   check:
@@ -18,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+
     steps:
       - uses: actions/checkout@v5
         with:
@@ -36,5 +35,12 @@ jobs:
       - name: Run Forge build
         run: forge build --sizes
 
-      - name: Run Forge tests
-        run: forge test -vvv
+      - name: Run unit tests (no RPC forks)
+        run: forge test -vvv --match-path test/RebaseToken.t.sol
+
+      - name: Run fork/integration tests (requires RPC secrets)
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+          ARB_SEPOLIA_RPC_URL: ${{ secrets.ARB_SEPOLIA_RPC_URL }}
+        run: forge test -vvv --match-path test/CrossChain.t.sol

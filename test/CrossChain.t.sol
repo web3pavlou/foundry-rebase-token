@@ -40,8 +40,15 @@ contract CrossChainTest is Test {
     Register.NetworkDetails arbSepoliaNetworkDetails;
 
     function setUp() public {
-        sepoliaFork = vm.createSelectFork("sepolia-eth");
-        arbSepoliaFork = vm.createFork("arb-sepolia");
+        string memory sepoliaUrl = vm.envOr("SEPOLIA_RPC_URL", string(""));
+        string memory arbUrl = vm.envOr("ARB_SEPOLIA_RPC_URL", string(""));
+
+        if (bytes(sepoliaUrl).length == 0 || bytes(arbUrl).length == 0) {
+            console.log("Skipping CrossChain fork tests: missing RPC env vars");
+            vm.skip(true);
+        }
+        sepoliaFork = vm.createSelectFork(sepoliaUrl);
+        arbSepoliaFork = vm.createFork(arbUrl);
 
         ccipLocalSimulatorFork = new CCIPLocalSimulatorFork();
         vm.makePersistent(address(ccipLocalSimulatorFork));
